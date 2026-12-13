@@ -1,0 +1,4 @@
+git clone https://github.com/<ty>/qdomyos-zwift.git && cd qdomyos-zwift
+git checkout -b cz
+mkdir -p .github/workflows && cp ~/Downloads/android-apk.yml .github/workflows/
+git add . && git commit -m "Android-only build" && git push -u origin cz
