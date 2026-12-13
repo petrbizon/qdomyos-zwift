@@ -130,12 +130,12 @@ jobs:
           make -j8
           make install
 
-      - name: Build QZ for Android (4 ABIs)
+      - name: Build QZ for Android (arm64-v8a)
         run: |
           lrelease src/qdomyos-zwift.pri
-          qmake -spec android-clang 'ANDROID_ABIS=armeabi-v7a arm64-v8a x86 x86_64' 'ANDROID_NDK_ROOT=/usr/local/lib/android/sdk/ndk/21.1.6352462' 'CONFIG+=debug'
+          qmake -spec android-clang 'ANDROID_ABIS=arm64-v8a' 'ANDROID_NDK_ROOT=/usr/local/lib/android/sdk/ndk/21.1.6352462' 'CONFIG+=debug'
           make qmake_all
-          for abi in armeabi-v7a arm64-v8a x86 x86_64; do
+          for abi in arm64-v8a; do
             make -j4 -C src -f Makefile.qdomyos-zwift "$abi-all"
           done
           make -j4 && make INSTALL_ROOT=${{ github.workspace }}/output/android/ install
